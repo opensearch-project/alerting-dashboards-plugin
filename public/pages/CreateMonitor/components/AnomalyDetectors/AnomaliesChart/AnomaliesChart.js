@@ -3,8 +3,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import PropTypes from 'prop-types';
+import _ from 'lodash';
 import { EuiText, EuiSpacer } from '@elastic/eui';
 import {
   Chart,
@@ -84,6 +85,9 @@ const sampleMaxAnomalyGrade = (data) => {
 };
 
 const AnomaliesChart = (props) => {
+  // Pass an explicit id so @elastic/charts does not fall back to its default uuid import,
+  // which is undefined with uuid 11.
+  const [chartId] = useState(() => _.uniqueId('anomaliesChart_'));
   const timeFormatter = niceTimeFormatter([props.startDateTime, props.endDateTime]);
   const preparedAnomalies = prepareDataForChart(props.anomalies);
 
@@ -101,7 +105,7 @@ const AnomaliesChart = (props) => {
             <ChartContainer
               style={{ height: '300px', width: '100%', opacity: showLoader ? 0.2 : 1 }}
             >
-              <Chart>
+              <Chart id={chartId}>
                 {props.showSettings ? (
                   <Settings
                     showLegend
