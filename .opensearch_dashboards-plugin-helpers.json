@@ -4,6 +4,7 @@
     "yarn.lock",
     ".yarnrc",
     "{lib,server,webpackShims,translations,utils}/**/*",
+    "scripts/decode_uri_component_shim/**/*",
     "!test",
     "!__tests__"
   ]

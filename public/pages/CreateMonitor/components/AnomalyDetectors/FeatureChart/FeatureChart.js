@@ -5,12 +5,17 @@
 
 import React from 'react';
 import PropTypes from 'prop-types';
+import _ from 'lodash';
 import { Chart, Axis, LineSeries, RectAnnotation, niceTimeFormatter } from '@elastic/charts';
 import { EuiPagination, EuiText, EuiFlexGroup, EuiFlexItem, EuiSpacer } from '@elastic/eui';
 import DelayedLoader from '../../../../../components/DelayedLoader';
 import { ChartContainer } from '../../../../../components/ChartContainer/ChartContainer';
 
 class FeatureChart extends React.Component {
+  // Pass an explicit id so @elastic/charts does not fall back to its default uuid import,
+  // which is undefined with uuid 11.
+  chartId = _.uniqueId('featureChart_');
+
   constructor(props) {
     super(props);
     this.state = {
@@ -48,7 +53,7 @@ class FeatureChart extends React.Component {
                 </EuiFlexItem>
               </EuiFlexGroup>
               <ChartContainer style={showLoader ? { opacity: 0.2 } : {}}>
-                <Chart>
+                <Chart id={this.chartId}>
                   <RectAnnotation
                     dataValues={annotations || []}
                     annotationId="react"
